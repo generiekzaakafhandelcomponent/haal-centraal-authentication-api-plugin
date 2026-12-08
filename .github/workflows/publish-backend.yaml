@@ -42,7 +42,9 @@ jobs:
       # NOTE: `since_last_remote_commit: true` is implied by default and falls back to the previous local commit.
 
   Build-and-publish:
-    if: needs.changed_files.outputs.any_changed == 'true'
+    # This repository still holds the template's sample plugin, which must not be released.
+    # Remove the repository check once it contains the real plugin.
+    if: github.repository != 'generiekzaakafhandelcomponent/haal-centraal-authentication-api-plugin' && needs.changed_files.outputs.any_changed == 'true'
     runs-on: ubuntu-latest
     needs: changed_files
     strategy:
